@@ -1,0 +1,152 @@
+.hero {
+    background-image: url('/IMG/bannerDT.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 0;
+}
+
+.search-bar1 {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: -50px;
+}
+.search-bar1 input, .search-bar1 select {
+    border: none;
+    border-bottom: 2px solid #000;
+    border-radius: 0;
+    box-shadow: none;
+}
+.search-bar1 input:focus, .search-bar1 select:focus {
+    box-shadow: none;
+    border-color: #000;
+}
+.search-bar1 .btn {
+   background-color: #00aaff;
+   color: white;
+}
+.TT{
+    text-align: justify;
+    padding: 50px 120px;
+}
+
+/* TT sảnphaamr */
+
+.card-title1{
+   color: #00a0e9;
+}
+.card {
+   margin-bottom: 20px;
+   position: relative;
+   overflow: hidden;
+}
+.card a{
+   text-decoration: none;
+}
+
+.card img {
+   height: 300px;
+   object-fit: cover;
+   border-radius: 10px;
+   transition: transform 0.3s ease;
+   
+}
+.card:hover img{
+   transform: scale(1.1);
+}  
+.card-title01{
+   font-size: 1.25rem;
+   font-weight: bold;
+   color: #00a0e9;
+}
+
+.price {
+   color: #00a0e9;
+   font-weight: bold;
+}
+
+.old-price {
+   text-decoration: line-through;
+   color: #888;
+
+}
+
+
+.discount-badge{
+   position: absolute;
+   top: 10px;
+   right: 5px;
+   width: 50px;
+   text-align: center;
+   background-color: #ec0c10bd;
+   color: #fff; 
+   font-size: 13px;
+   font-weight: bold;
+   border-radius: 5px;
+   z-index: 10;
+}
+.image-container {
+   position: relative;
+}
+
+.card-img-top {
+   width: 100%;
+   height: auto;
+   display: block;
+}
+
+.icon {
+   color: #00a0e9;
+   margin-right: 5px;
+}
+
+.text {
+   font-weight: bold;
+}
+
+.description {
+   color: #000;
+}
+
+.card-footer {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+.detail{
+   text-decoration: none;
+}
+.price-label {
+   color: #00a0e9;
+   font-weight: bold;
+}
+
+.next-page {
+   display: flex;                
+   justify-content: center;      
+   align-items: center;        
+   margin-top: 20px;            
+   padding: 50px;
+}
+.button {
+   background-color: #f8f9fa; 
+   color: #000; 
+   padding: 5px 10px; 
+   margin: 0 2px; 
+   cursor: pointer; 
+   border: none; 
+   border-radius: 4px; 
+}
+
+.button:hover {
+   background-color: #e9ecef; 
+}
+
+.active-page {
+   background-color: #00a0e9; 
+   color: #fff; 
+   font-weight: bold; 
+}

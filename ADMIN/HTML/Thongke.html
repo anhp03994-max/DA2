@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Du thuyền Sài Gòn - Sài Gòn Yatch</title>
+    <link rel="stylesheet" data-purpose="Layout StyleSheet" title="Web Awesome"
+        href="/css/app-wa-3b124ff0e0d7a67cd8c995d0aeb1d15a.css?vsn=d">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/all.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-duotone-solid.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-thin.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-solid.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-regular.css">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-light.css">
+    <link rel="stylesheet" href="../CSS/Admin.css">
+    <link rel="stylesheet" href="../CSS/QL.css">
+    <link rel="shortcut icon" href="http://127.0.0.1:5500/IMG/logo.png" type="image/x-icon">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="../CSS/dataTables.bootstrap5.css">
+</head>
+
+  <body>
+    <header>
+      <div class="logosec">
+        <i class="fa-solid fa-bars menuicn"></i>
+        <div class="logo">Du thuyền Sài Gòn</div>
+      </div>
+      <div class="contact-info">
+        <a href="mailto:contact@duthuyensaigon.vn" class="contact-item">
+          <i class="fa fa-envelope"></i> contact@duthuyensaigon.vn
+        </a>
+        <a href="tel:0868274689" class="contact-item">
+          <i class="fa fa-phone"></i> 0868 274 689
+        </a>
+      </div>
+      <div class="user">
+        <i class="fa-solid fa-circle-user"></i>
+        <h5>Admin</h5>
+      </div>
+    </header>
+    <main>
+      <div class="main-container">
+        <div class="navcontainer">
+          <nav class="nav">
+            <div class="nav-upper-options">
+              <div class="nav-option option1">
+                <i class="fas fa-chart-line nav-img"></i>
+                <a href="Admin.html"><h6>Tổng quan</h6></a>
+              </div>
+
+              <div class="nav-option option2">
+                <i class="fas fa-anchor nav-img"></i>
+                <a href="QLSP.html">
+                  <h6>Thuyền</h6>
+                </a>
+              </div>
+
+              <div class="nav-option option3">
+                <i class="fas fa-users nav-img"></i>
+                <a href="QLKH.html">
+                  <h6>Khách hàng</h6>
+                </a>
+              </div>
+
+              <div class="nav-option option4">
+                <i class="fas fa-user-tie nav-img"></i>
+                <a href="QLNV.html">
+                  <h6>Nhân viên</h6>
+                </a>
+              </div>
+              <div class="nav-option option5">
+                <i class="fas fa-concierge-bell nav-img"></i>
+                <a href="QLTĐ.html">
+                  <h6>Thực đơn</h6>
+                </a>
+              </div>
+
+              <div class="nav-option option6">
+                <i class="fas fa-file-invoice nav-img"></i>
+                <a href="QLHĐ.html">
+                  <h6>Hoá đơn</h6>
+                </a>
+              </div>
+
+              <div class="nav-option option7" style="background: #009fe91e">
+                <i class="fas fa-chart-bar nav-img" style="color: #00a0e9"></i>
+                <h5 style="color: #00a0e9">Thống kê</h5>
+              </div>
+
+              <div class="nav-option option8">
+                <i class="fas fa-cog nav-img"></i>
+                <h6>Thiết lập</h6>
+              </div>
+
+              <div class="nav-option logout">
+                <i class="fas fa-sign-out-alt nav-img"></i>
+                <a href="http://127.0.0.1:5500/HTML/Trangchu.html">
+                  <h6>Đăng xuất</h6>
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div class="container-fluid">
+          <div id="chartContainer" style="height: 360px; width: 100%"></div>
+          <script>
+            window.onload = function () {
+              var dataPoints = [];
+
+              var chart = new CanvasJS.Chart("chartContainer", {
+                animationEnabled: true,
+                theme: "light2",
+                backgroundColor: "#ffffffa1",
+                title: {
+                  text: "Số Lần Cho Thuê Du Thuyền Hàng Ngày",
+                },
+                axisX: {
+                  valueFormatString: "DD/MM/YYYY",
+                },
+                axisY: {
+                  title: "Số Lần Thuê",
+                  titleFontSize: 24,
+                  includeZero: true,
+                },
+                data: [
+                  {
+                    type: "column",
+                    yValueFormatString: "#,### Lần",
+                    dataPoints: dataPoints,
+                  },
+                ],
+              });
+
+              function addData(data) {
+                for (var i = 0; i < data.length; i++) {
+                  dataPoints.push({
+                    x: new Date(data[i].date),
+                    y: data[i].units,
+                  });
+                }
+                chart.render();
+              }
+
+              var rentalData = [
+                { date: "  2024-11-20", units: 10 },
+                { date: "  2024-11-21", units: 22 },
+                { date: "  2024-11-22", units: 21 },
+                { date: "  2024-11-23", units: 13 },
+                { date: "  2024-11-24", units: 15 },
+                { date: "  2024-11-25", units: 19 },
+              ];
+
+              addData(rentalData);
+            };
+          </script>
+
+          <script src="../js/chart-jq.js"></script>
+          <script src="../js/chart.js"></script>
+        </div>
+      </div>
+    </main>
+    <script>
+      let menuicn = document.querySelector(".menuicn");
+      let nav = document.querySelector(".navcontainer");
+      menuicn.addEventListener("click", () => {
+        nav.classList.toggle("navclose");
+      });
+    </script>
+    <footer>
+      <!-- place footer here -->
+    </footer>
+    <!-- Bootstrap JavaScript Libraries -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

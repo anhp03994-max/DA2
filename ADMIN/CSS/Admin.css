@@ -1,0 +1,151 @@
+header {
+    height: 70px;
+    width: 100vw;
+    padding: 0 30px;
+    background-color: white;
+    position: fixed;
+    z-index: 100;
+    box-shadow: 1px 1px 15px rgba(161, 182, 253, 0.825);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-family: 'Marck Script', cursive;
+    color: #00a0e9
+}
+.contact-info {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.contact-info a{
+text-decoration: none;
+color: #00a0e9;
+}
+.user,
+.logosec {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logosec {
+    gap: 60px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.user i {
+    font-size: 30px;
+    color: #00a0e9;
+}
+
+.circle {
+    height: 7px;
+    width: 7px;
+    position: absolute;
+    border-radius: 50%;
+    left: 19px;
+    top: 8px;
+}
+
+.main-container {
+    display: flex;
+    width: 100vw;
+    position: relative;
+    top: 70px;
+    z-index: 1;
+    background: #4b49ac19;
+}
+.nav i {
+    font-size: 20px;
+    padding-right: 10px;
+}
+
+.main {
+    height: calc(100vh - 70px);
+    width: 100%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 40px 30px 30px 30px;
+}
+
+.nav {
+    min-height: 91vh;
+    width: 200px;
+    background-color: rgb(255, 255, 255);
+    position: absolute;
+    top: 0px;
+    left: 00;
+    box-shadow: 1px 1px 10px rgba(198, 189, 248, 0.825);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 30px 0 20px 10px;
+}
+
+.navcontainer {
+    height: calc(100vh - 70px);
+    width: 250px;
+    position: relative;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    transition: all 0.5s ease-in-out;
+    
+}
+
+.navcontainer::-webkit-scrollbar {
+    display: none;
+}
+
+.navclose {
+    width: 60px;
+}
+
+.nav-option {
+    size: 12px;
+    color: #0f0e0e77;
+    width: 250px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.1s ease-in-out;
+}
+
+.nav-option i {
+    text-decoration: none;
+    padding: 20px;
+}
+
+.nav-option:hover {
+    border-bottom: 3px solid #009fe982;
+    background-color: #009fe913;
+    color: #00a0e9;
+    cursor: pointer;
+}
+
+.nav-option a {
+    text-decoration: none;
+    color: #0f0e0e77;
+}
+#test {
+    overflow: scroll;
+    height: calc(100vh - 70px);
+}
+.example{
+    text-align: center;
+}
+

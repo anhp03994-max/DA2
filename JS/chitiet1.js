@@ -1,0 +1,282 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const canoId = new URLSearchParams(window.location.search).get("id");
+    if (!canoId) {
+        displayError("Không tìm thấy thông tin du thuyền.");
+        return;
+    }
+    loadcanoDetails(canoId);
+});
+
+function loadcanoDetails(canoId) {
+    fetch('../JSON/data1.json')
+        .then(response => response.json())
+        .then(data => {
+            const cano = data.find(y => y.id == canoId);
+            cano ? displaycanoDetails(cano) : displayError("Không tìm thấy thông tin du thuyền.");
+        })
+        .catch(error => console.error('Error loading cano data:', error));
+}
+
+function displaycanoDetails(cano) {
+    const canoDetails = document.getElementById("cano-details");
+    canoDetails.innerHTML = `
+        <div class="container mt-4 product-page">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="Trangchu.html">Trang Chủ</a></li>
+                    <li class="breadcrumb-item"><a href="cano.html">Cho Thuê Ca Nô</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">${cano.name}</li>
+                </ol>
+            </nav>
+            <div class="d-flex align-items-center">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="ms-2">0 đánh giá</span>
+            </div>
+            <div class="d-flex justify-content-end mt-2">
+                <button class="btn-share me-2"><i class="fas fa-share"></i> CHIA SẺ</button>
+                <button class="btn-rate me-2"><i class="fas fa-star"></i> ĐÁNH GIÁ</button>
+                <button class="btn-favorite"><i class="fas fa-heart"></i> YÊU THÍCH</button>
+            </div>
+            <div class="yacht-content">
+                <div class="yacht-image-section">
+                <div class="discount-badge11">-${cano.discount} OFF</div>
+                    <img src="${cano.image}" class="cano-image" alt="${cano.name}">
+                    <div class="countdown">
+                        <h3>Ưu đãi kết thúc sau:</h3>
+                        <span id="countdown-timer">01:00:00</span>
+                    </div>
+                </div>
+                <div class="cano-details-section">
+                    <h1 class="cano-title">${cano.name}</h1>
+                    <p class="price">${parseInt(cano.price).toLocaleString('vi-VN')} vnd
+                    ${cano.old_price ? ` <span class="old-price">${parseInt(cano.old_price).toLocaleString('vi-VN')} vnd</span>` : ''}</p>
+                    <p>${cano.description}</p>
+                    <p><strong>Hành Trình:</strong> ${cano.route}</p>
+                    <p><strong>Bến Đón Trả Khách:</strong> ${cano.pickUpLocation || "Thiết kế theo yêu cầu"}</p>
+                    <p><strong>Thời gian thuê:</strong> ${cano.rental_time}</p>
+                    <p><strong>Sức chứa:</strong> ${cano.capacity} người</p>
+                    <h5>Thông tin đặt dịch vụ</h5>
+                    ${createOrderForm(cano.price)}
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.484472379073!2d106.703177315334!3d10.776889992322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175292920b0b0b0%3A0x0!2zMTDCsDQ2JzM2LjgiTiAxMDbCsDQyJzEwLjAiRQ!5e0!3m2!1sen!2s!4v1633072800000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>`;
+    document.getElementById("rental-hours").addEventListener("input", (e) => updateTotalPrice(e.target.value, cano.price));
+    document.getElementById("add-to-cart").addEventListener("click", () => addToCart(cano));
+    document.querySelector(".btn-book-now").addEventListener("click", () => bookNow(cano));
+}
+let time = 3600; // 1 giờ = 3600 giây
+
+function updateCountdown() {
+    if (time <= 0) return clearInterval(countdownInterval);
+
+    time--;
+    const hours = String(Math.floor(time / 3600)).padStart(2, '0');
+    const minutes = String(Math.floor((time % 3600) / 60)).padStart(2, '0');
+    const seconds = String(time % 60).padStart(2, '0');
+
+    document.getElementById("countdown-timer").innerHTML = `${hours}:${minutes}:${seconds}`;
+}
+
+const countdownInterval = setInterval(updateCountdown, 1000);
+function createOrderForm(pricePerHour) {
+
+    return `
+        <form id="order-form">
+            <div class="form-group">
+                <label for="rental-date">Ngày thuê:</label>
+                <input type="datetime-local" id="rental-date" name="rental-date" required>
+            </div>
+            <div class="form-group">
+                <label for="rental-hours">Số giờ thuê:</label>
+                <input type="number" id="rental-hours" name="rental-hours" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+                <label for="route">Hành Trình:</label>
+                <select id="route" name="route" required>
+            <option value="">Chọn hành trình</option>
+            <option value="Bến Bạch Đằng – Địa Đạo Củ Chi – Bến Bạch Đằng">Bến Bạch Đằng – Địa Đạo Củ Chi – Bến Bạch Đằng</option>
+            <option value="Bến Bạch Đằng – KDL Vàm Sát Cần Giờ – Bến Bạch Đằng">Bến Bạch Đằng – KDL Vàm Sát Cần Giờ – Bến Bạch Đằng</option>
+            <option value="KDL Tân Cảng – KDL Vàm Sát Cần Giờ – KDL Tân Cảng">KDL Tân Cảng – KDL Vàm Sát Cần Giờ – KDL Tân Cảng</option>
+            <option value="KDL Tân Cảng – Địa Đạo Củ Chi – KDL Tân Cảng">KDL Tân Cảng – Địa Đạo Củ Chi – KDL Tân Cảng</option>
+            <option value="Bến Bạch Đằng – Đảo Kim Cương – Golf Đại Phước – Bến Bạch Đằng">Bến Bạch Đằng – Đảo Kim Cương – Golf Đại Phước – Bến Bạch Đằng</option>
+            <option value="Bến Bạch Đằng – Bến Tàu 30/4 Thành Phố Mỹ Tho – Bến Bạch Đằng">Bến Bạch Đằng – Bến Tàu 30/4 Thành Phố Mỹ Tho – Bến Bạch Đằng</option>
+            <option value="Bến Bạch Đằng – Bãi Trước Vũng Tàu – Bến Bạch Đằng">Bến Bạch Đằng – Bãi Trước Vũng Tàu – Bến Bạch Đằng</option>
+            <option value="Bến Bạch Đằng – Bán Đảo Thanh Đa – Đảo Kim Cương – Cát Lái – Bến Bạch Đằng">Bến Bạch Đằng – Bán Đảo Thanh Đa – Đảo Kim Cương – Cát Lái – Bến Bạch Đằng</option>
+            <option value="KDL Tân Cảng – Bán Đảo Thanh Đa – KDL Tân Cảng">KDL Tân Cảng – Bán Đảo Thanh Đa – KDL Tân Cảng</option>
+            <option value="KDL Tân Cảng – Landmark 81 Tầng – Bến Bạch Đằng – Đảo Kim Cương – Swanbay – KDL Tân Cảng">KDL Tân Cảng – Landmark 81 Tầng – Bến Bạch Đằng – Đảo Kim Cương – Swanbay – KDL Tân Cảng</option>
+            <option value="Bến Bạch Đằng – Aquacity (Đồng Nai) – Bến Bạch Đằng">Bến Bạch Đằng – Aquacity (Đồng Nai) – Bến Bạch Đằng</option>
+            <option value="Bến Novaland Bình Khánh (Q.2) – Nội đô Sông Sài Gòn – Bến Novaland Bình Khánh (Q.2)">Bến Novaland Bình Khánh (Q.2) – Nội đô Sông Sài Gòn – Bến Novaland Bình Khánh (Q.2)</option>
+            <option value="Thiết kế lộ trình theo yêu cầu">Thiết kế lộ trình theo yêu cầu</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pick-up-location">Bến Đón Trả Khách:</label>
+                <select id="pick-up-location" name="pick-up-location" required>
+            <option value="">Chọn bến</option>
+            <option value="Bến Bạch Đằng, Số 10B Tôn Đức Thắng, Q.1, HCM">Bến Bạch Đằng, Số 10B Tôn Đức Thắng, Q.1, HCM</option>
+            <option value="Cảng Sài Gòn, Số 5 Nguyễn Tất Thành, Q.4, HCM">Cảng Sài Gòn, Số 5 Nguyễn Tất Thành, Q.4, HCM</option>
+            <option value="KDL Tân Cảng, A100 Ung Văn Khiêm, P.25, Q.Bình Thạnh, HCM">KDL Tân Cảng, A100 Ung Văn Khiêm, P.25, Q.Bình Thạnh, HCM</option>
+            <option value="Bến Du Thuyền Novaland Bình Khánh, Q.2, HCM">Bến Du Thuyền Novaland Bình Khánh, Q.2, HCM</option>
+            <option value="Bến Du Thuyền Vinhomes Central Park, Nguyễn Hữu Cảnh, Q.Bình Thạnh, HCM">Bến Du Thuyền Vinhomes Central Park, Nguyễn Hữu Cảnh, Q.Bình Thạnh, HCM</option>
+            <option value="Bến đón và trả khách theo yêu cầu">Bến đón và trả khách theo yêu cầu</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="special-requests">Yêu cầu đặc biệt:</label>
+                <textarea id="special-requests" name="special-requests" placeholder="Ví dụ: Thời gian, trang trí..."></textarea>
+            </div>
+            <div class="button-group">
+                <button type="button" onclick="bookNow(cano)" class="btn-book-now">Đặt Ngay</button>
+                <button type="button" id="add-to-cart" class="btn-add-to-cart">Thêm vào giỏ hàng</button>
+            </div>
+        </form>`;
+}
+
+function bookNow(cano) {
+    addToCart(cano, false);
+
+    window.location.href = "Giohang.html";
+}
+
+function validateForm() {
+    const rentalDate = document.getElementById("rental-date").value;
+    const rentalHours = document.getElementById("rental-hours").value;
+    const route = document.getElementById("route").value;
+    const pickUpLocation = document.getElementById("pick-up-location").value;
+
+    if (!rentalDate || !rentalHours || !route || !pickUpLocation) {
+        alert("Vui lòng điền đầy đủ thông tin trước khi thanh toán hoặc thêm vào giỏ hàng.");
+        return false;
+    }
+    const currentDate = new Date();
+    const selectedDate = new Date(rentalDate);
+    currentDate.setHours(0, 0, 0, 0);
+
+    if (selectedDate < currentDate) {
+      alert("Ngày thuê phải lớn hơn hoặc bằng ngày hiện tại!");
+      return false;
+    }
+
+    if (rentalHours < 1) {
+        alert("Số giờ thuê phải là một số lớn hơn hoặc bằng 1.");
+        return false;
+    }
+    return true;
+}
+
+function addToCart(cano, isSelected = false, showAlert = true) {
+    if (!validateForm()) return;
+
+    const rentalDate = document.getElementById("rental-date").value;
+    const rentalHours = document.getElementById("rental-hours").value;
+    const route = document.getElementById("route").value;
+    const pickUpLocation = document.getElementById("pick-up-location").value;
+    const specialRequests = document.getElementById("special-requests").value;
+
+    const cartItem = {
+        id: cano.id,
+        name: cano.name,
+        image: cano.image,
+        rentalDate,
+        rentalHours,
+        route,
+        pickUpLocation,
+        specialRequests,
+        pricePerHour: cano.price,
+        totalPrice: calculateTotalPrice(rentalHours, cano.price),
+        isSelected
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(cartItem);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    if (showAlert) alert("Đã thêm vào giỏ hàng!");
+}
+
+function bookNow(cano) {
+    if (!validateForm()) return;
+    addToCart(cano, true, false);
+    window.location.href = "Giohang.html";
+}
+
+
+function calculateTotalPrice(rentalHours, pricePerHour) {
+    return rentalHours * pricePerHour;
+}
+
+function formatPrice(price, oldPrice) {
+    return `${price} ${oldPrice ? `<span class="old-price">${oldPrice}</span>` : ''}`;
+}
+
+let currentIndex = 0;
+
+function loadSuggestedcano() {
+    fetch('../JSON/data1.json')
+        .then(response => response.json())
+        .then(data => {
+            const carouselContent = document.getElementById("carousel-content");
+
+            const canoCards = data.map(cano => `
+                <div class="card">
+                    <div class="image-container">
+                        <a href="chitiet1.html?id=${cano.id}">
+                            <img src="${cano.image}" class="card-img-top" alt="${cano.name}">
+                            <div class="discount-badge1">-${cano.discount} OFF</div>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <a href="chitiet1.html?id=${cano.id}">
+                            <h5 class="card-title1">${cano.name}</h5>
+                        </a>
+                        <p class="card-text"><i class="fas fa-map-marker-alt icon"></i>Cho Thuê Du Thuyền | Du Thuyền Sài Gòn</p>
+                        <p class="price-label">Giá</p>
+                        <p class="price">${parseInt(cano.price).toLocaleString('vi-VN')} vnd
+                        ${cano.old_price ? ` <span class="old-price">${parseInt(cano.old_price).toLocaleString('vi-VN')} vnd</span>` : ''}</p>
+                        <p><i class="fas fa-calendar-alt icon"></i><span class="text">Lịch khởi hành:</span> <span class="description">${cano.schedule}</span></p>
+                        <p><i class="fas fa-route icon"></i><span class="text">Lộ trình:</span> <span class="description">${cano.route}</span></p>
+                        <p><i class="fas fa-clock icon"></i><span class="text">Thời gian thuê:</span> <span class="description">${cano.rental_time}</span></p>
+                    </div>
+                    <div class="card-footer">
+                        <span><i class="fas fa-users icon"></i><span class="text">Sức chứa:</span> <span class="description">${cano.capacity}</span></span>
+                        <a class="detail" href="chitiet1.html?id=${cano.id}">Chi tiết <i class="fa-sharp fa-regular fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `).join('');
+
+            carouselContent.innerHTML = `<div class="row">${canoCards}</div>`;
+        })
+        .catch(error => console.error('Error loading canos:', error));
+}
+
+function moveCarousel(direction) {
+    const row = document.querySelector("#carousel-content .row");
+    const cards = document.querySelectorAll("#carousel-content .card");
+    const cardWidth = cards[0].offsetWidth + 16;
+    const totalCards = cards.length;
+
+    if (direction === "next") {
+        currentIndex = (currentIndex + 1) % totalCards;
+    } else {
+        currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+    }
+
+    row.style.transition = "transform 0.5s ease-in-out";
+    row.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadSuggestedcano();
+
+    document.querySelector(".carousel-control-next").addEventListener("click", () => moveCarousel("next"));
+    document.querySelector(".carousel-control-prev").addEventListener("click", () => moveCarousel("prev"));
+});

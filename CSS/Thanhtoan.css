@@ -1,0 +1,153 @@
+
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+.bedb{
+padding-left: 100px;
+}
+.breadcrumb a{
+    text-decoration: none;
+}
+
+.checkout-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+#selected-items {
+    scrollbar-width: thin; 
+    scrollbar-color: #77767a17 #f1f1f1; 
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.checkout-item {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 10px;
+}
+
+.checkout-item:last-child {
+    border-bottom: none;
+}
+
+.checkout-item-image {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.checkout-item-details {
+    padding: 10px;
+    flex: 1;
+}
+
+.checkout-item-details h4 {
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.checkout-item-details p {
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.payment-form {
+    flex: 1;
+    padding: 20px;
+}
+
+.payment-form h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.payment-form label {
+    font-size: 14px;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.payment-form input, .payment-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+}
+
+.payment-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+.payment-form button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-form button:hover {
+    background-color: #0056b3;
+}
+
+
+#final-price {
+    color: #007bff;
+    font-weight: bold;
+    font-size: 18px;
+}
+.payment-methods {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-methods label {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.payment-methods input[type="radio"] {
+    accent-color: #007bff; 
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.tab-pane {
+    display: none; 
+}
+.info{
+    padding-top: 50px;
+    width: 40%;
+}
